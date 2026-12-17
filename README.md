@@ -36,7 +36,7 @@ Then open http://localhost:8000. The visitor counter stays in preview mode anywh
 
 All the text lives in arrays at the top of `app.js`: `ROLES`, `TOOLBOX`, `PROJECTS`, `EXTRAS`. Change those and refresh.
 
-## Timeline and tab icon
-- Experience and education share one vertical year line: work cards on the left, school on the right, each placed at its real dates with newest at the top, so gaps and overlaps line up. The colored rail beside a card shows how long it ran. School dates are years only. On phones it falls back to one column in date order. The layout is built in buildJourney() in app.js from the ROLES and EDU dates.
+## Tab icon and logos
 - Tab icon is an SZ monogram: favicon.ico, assets/favicon.png, assets/apple-touch-icon.png, assets/icon-192.png. Browsers cache favicons, so a hard refresh may be needed.
 - Drevol, Laxmi and RevokarmaHub logos are local files in assets/logos/.
+- styles.css and app.js are linked with a ?v= number. Bump it on each change so browsers don't mix an old file with a new page.

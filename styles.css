@@ -95,27 +95,13 @@ html[data-mode=day] .line-night,html[data-mode=night] .line-day{display:none}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 
 /* timeline */
+.journey{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .col-h{margin:0 0 14px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-/* journey: one vertical year line, work left, school right */
-.jn-key{font-size:14px;color:var(--muted);margin:4px 0 6px}
-.journey{--jcols:minmax(0,1.5fr) 76px minmax(0,1fr);display:grid;grid-template-columns:var(--jcols);row-gap:0;align-items:stretch;position:relative}
-.journey .col-h{grid-row:1;align-self:end}
-.jn-h-work{grid-column:1}
-.jn-h-edu{grid-column:3}
-.jn-line{grid-column:2;position:relative;pointer-events:none}
-.jn-line::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
-.jn-year{grid-column:1/-1;border-top:1px dashed var(--line);display:grid;grid-template-columns:var(--jcols);align-items:start;pointer-events:none;z-index:1}
-.jn-year span{grid-column:2;justify-self:center;margin-top:-11px;padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;line-height:20px}
-.jn-cell{display:flex;flex-direction:column;gap:12px;padding:8px 0;z-index:2;position:relative}
-.jn-work{grid-column:1;padding-right:14px}
-.jn-edu{grid-column:3;padding-left:14px}
-.jn-cell::after{content:"";position:absolute;top:10px;bottom:8px;width:4px;border-radius:4px;opacity:.55}
-.jn-work::after{right:0;background:var(--accent)}
-.jn-edu::after{left:0;background:var(--accent2)}
-.jn-cell .role::before{display:none}
 .tl-note{min-height:1.5em;margin:0 0 10px;font-weight:600;color:var(--accent)}
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;display:grid;gap:14px;position:relative}
+.timeline::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
 .role{position:relative;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;transition:opacity .3s,border-color .3s,transform .3s,box-shadow .3s;outline:none}
-.role::before{content:"";position:absolute;left:-43px;top:20px;z-index:2;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--accent);transition:background .3s,transform .3s}
+.role::before{content:"";position:absolute;left:-25px;top:20px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--accent);transition:background .3s,transform .3s}
 .role:hover,.role:focus-visible{border-color:var(--accent)}
 .role:hover::before,.role:focus-visible::before{background:var(--accent)}
 .role-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
@@ -217,11 +203,7 @@ html[data-mode=day] .line-night,html[data-mode=night] .line-day{display:none}
   .top{justify-content:space-between}
   .hero-inner{grid-template-columns:1fr;padding-top:90px;text-align:left}
   .two{grid-template-columns:1fr}
-  .journey{display:flex;flex-direction:column;gap:14px}
-  .journey .col-h,.jn-year,.jn-line{display:none}
-  .jn-cell{order:var(--o);padding:0}
-  .jn-cell::after{display:none}
-  .edu-item{border-left:4px solid var(--accent2)}
+  .journey{grid-template-columns:1fr}
   .toolbox li{grid-template-columns:1fr;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){

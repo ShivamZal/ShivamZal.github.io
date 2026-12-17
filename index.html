@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shivam Zala | Data and AI analyst by day, sports stats by night</title>
-<meta name="claude:search" content="A personal portfolio site with a day and night slider. Day mode shows a vertical timeline where work and school cards line up by year, with company and school logos, a toolbox and a read the chart data game; night mode shows side projects, sports and content work with a basketball shootout game. It has a sky scene that turns from sun to moon and a visitor counter.">
+<meta name="claude:search" content="A personal portfolio site with a day and night slider. Day mode shows a work and education timeline with company and school logos, a toolbox and a read the chart data game; night mode shows side projects, sports and content work with a basketball shootout game. It has a sky scene that turns from sun to moon and a visitor counter.">
 <meta name="description" content="Data and AI analyst in Richmond, VA, open to relocating anywhere in the US. Flip to day for work experience, night for projects, sports stats and side work.">
 <link rel="canonical" href="https://shivamzal.github.io/">
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -106,11 +106,16 @@
     <h2>Experience and education</h2>
     <p class="lede">Tap any card to see what overlapped with it, or tap a tool to light up every job that used it.</p>
     <div class="chips" id="toolChips" role="group" aria-label="Filter roles by tool"></div>
-    <p class="jn-key">Cards sit at their real dates on one year line, newest at the top, so gaps and overlaps show. School dates are years only.</p>
     <p class="tl-note" id="tlNote" aria-live="polite"></p>
-    <div class="journey" id="journey" aria-label="Work and school by year">
-      <h3 class="col-h jn-h-work">Experience</h3>
-      <h3 class="col-h jn-h-edu">Education</h3>
+    <div class="journey" id="journey">
+      <div class="col">
+        <h3 class="col-h">Experience</h3>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+      <div class="col">
+        <h3 class="col-h">Education</h3>
+        <ol class="timeline" id="eduline"></ol>
+      </div>
     </div>
   </div>
 </section>
@@ -213,6 +218,6 @@
   <p>Shivam Zala · Richmond, VA</p>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
