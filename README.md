@@ -36,7 +36,7 @@ Then open http://localhost:8000. The visitor counter stays in preview mode anywh
 
 All the text lives in arrays at the top of `app.js`: `ROLES`, `TOOLBOX`, `PROJECTS`, `EXTRAS`. Change those and refresh.
 
-## Year axis and tab icon
-- The year axis above the work timeline places each job and degree on one 2016 to 2029 scale, so gaps and overlaps show. School bars use years only. Tap a bar to jump to its card.
+## Timeline and tab icon
+- Experience and education share one vertical year line: work cards on the left, school on the right, each placed at its real dates with newest at the top, so gaps and overlaps line up. The colored rail beside a card shows how long it ran. School dates are years only. On phones it falls back to one column in date order. The layout is built in buildJourney() in app.js from the ROLES and EDU dates.
 - Tab icon is an SZ monogram: favicon.ico, assets/favicon.png, assets/apple-touch-icon.png, assets/icon-192.png. Browsers cache favicons, so a hard refresh may be needed.
 - Drevol, Laxmi and RevokarmaHub logos are local files in assets/logos/.

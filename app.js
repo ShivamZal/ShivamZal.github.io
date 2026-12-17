@@ -172,26 +172,47 @@ window.addEventListener('hashchange', () => { const m = modeFromHash(); if (m &&
 /* ============ Day: experience and education timeline ============ */
 // Month index. A bare year (school dates) counts from January when it starts a span and to December when it ends one.
 const ym = (s, end) => { if (s === 'now') { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); } const [y, m] = String(s).split('-').map(Number); return y * 12 + (m ? m - 1 : (end ? 11 : 0)); };
-const timeline = $('#timeline'), eduline = $('#eduline'), tlNote = $('#tlNote');
+const tlNote = $('#tlNote'), journey = $('#journey');
 const logoHtml = (r) => `<span class="logo" style="--lc:${esc(r.logo.col)}" aria-hidden="true"><span class="mono">${esc(r.logo.mono)}</span>${r.logo.src || r.logo.dom ? `<img src="${r.logo.src ? esc(r.logo.src) : `https://www.google.com/s2/favicons?domain=${esc(r.logo.dom)}&amp;sz=128`}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`;
 const tagsHtml = (tools) => (tools.length ? `<div class="tags">${tools.map((t) => `<span class="tag" data-tool="${esc(t)}">${esc(t)}</span>`).join('')}</div>` : '');
-timeline.innerHTML = ROLES.map((r, i) => `
-  <li class="role" data-k="r${i}" tabindex="0" role="button" aria-pressed="false">
-    <div class="role-head">${logoHtml(r)}<div>
-    <div class="when">${esc(r.when)}</div>
-    <h3>${esc(r.title)}</h3>
-    <p class="org">${esc(r.org)}</p></div></div>
-    <p>${esc(r.text)}</p>
-    ${tagsHtml(r.tools)}
-  </li>`).join('');
-eduline.innerHTML = EDU.map((r, i) => `
-  <li class="role edu-item" data-k="e${i}" tabindex="0" role="button" aria-pressed="false">
+const cardHtml = (it) => {
+  const r = it.r, edu = it.lane === 'edu';
+  return `<div class="role${edu ? ' edu-item' : ''}" data-k="${it.k}" tabindex="0" role="button" aria-pressed="false">
     <div class="role-head">${logoHtml(r)}<div>
     <div class="when">${esc(r.when)}</div>
     <h3>${esc(r.title)}</h3>
     <p class="org">${esc(r.org)}</p></div></div>
     ${r.text ? `<p>${esc(r.text)}</p>` : ''}
-  </li>`).join('');
+    ${edu ? '' : tagsHtml(r.tools)}
+  </div>`;
+};
+/* One vertical year line: work on the left, school on the right, each card placed at its real dates, newest at the top.
+   Rows are the slices between every start, end and new year, sized by how many months they cover, so gaps show as space. */
+(function buildJourney() {
+  const PX = 5; // minimum pixels per month
+  const items = [...ROLES.map((r, i) => ({ r, k: 'r' + i, lane: 'work' })), ...EDU.map((r, i) => ({ r, k: 'e' + i, lane: 'edu' }))];
+  items.forEach((it) => { it.a = ym(it.r.s); it.b = ym(it.r.e, true) + 1; });
+  const y0 = Math.floor(Math.min(...items.map((it) => it.a)) / 12), y1 = Math.ceil(Math.max(...items.map((it) => it.b)) / 12);
+  const pts = new Set(); for (let y = y0; y <= y1; y++) pts.add(y * 12);
+  items.forEach((it) => { pts.add(it.a); pts.add(it.b); });
+  const P = [...pts].sort((x, y) => y - x);
+  const line = (m) => P.indexOf(m) + 2; // grid line 1 is above the column headings
+  journey.style.gridTemplateRows = 'auto ' + P.slice(0, -1).map((m, i) => `minmax(${(m - P[i + 1]) * PX}px,auto)`).join(' ');
+  // Items in the same column whose dates overlap share one cell.
+  const cells = [];
+  ['work', 'edu'].forEach((lane) => {
+    items.filter((it) => it.lane === lane).sort((x, y) => y.b - x.b || y.a - x.a).forEach((it) => {
+      const c = cells.find((c) => c.lane === lane && it.b > c.a && it.a < c.b);
+      if (c) { c.list.push(it); c.a = Math.min(c.a, it.a); c.b = Math.max(c.b, it.b); } else cells.push({ lane, a: it.a, b: it.b, list: [it] });
+    });
+  });
+  // Inside a shared cell, the later start sits on top and the earliest start fills down to its start year.
+  cells.forEach((c) => c.list.sort((x, y) => y.a - x.a));
+  cells.sort((x, y) => y.b - x.b || y.a - x.a);
+  const years = []; for (let y = y0; y < y1; y++) years.push(`<div class="jn-year" style="grid-row:${line((y + 1) * 12)}/${line(y * 12)}" aria-hidden="true"><span>${y}</span></div>`);
+  journey.insertAdjacentHTML('beforeend', years.join('') + `<div class="jn-line" style="grid-row:2/${P.length + 1}" aria-hidden="true"></div>` +
+    cells.map((c, i) => `<div class="jn-cell jn-${c.lane}" style="grid-row:${line(c.b)}/${line(c.a)};--o:${i}">${c.list.map(cardHtml).join('')}</div>`).join(''));
+})();
 // A logo that fails to load falls back to the letter badge underneath it.
 document.querySelectorAll('.logo img').forEach((img) => {
   const drop = () => img.remove();
@@ -199,8 +220,7 @@ document.querySelectorAll('.logo img').forEach((img) => {
   img.addEventListener('load', () => { if (img.naturalWidth < 20) drop(); else img.parentElement.classList.add('has-img'); });
 });
 const tlItem = (k) => (k[0] === 'r' ? ROLES : EDU)[+k.slice(1)];
-const tlAll = () => [...timeline.children, ...eduline.children];
-const journey = $('#journey');
+const tlAll = () => [...journey.querySelectorAll('.role')];
 let tlSel = null;
 function tlClear() {
   journey.classList.remove('filtering'); tlSel = null;
@@ -222,41 +242,8 @@ function tlSelect(li) {
   });
   tlNote.textContent = hits.length ? `While at ${a.short}, I was also at: ${hits.join(', ')}.` : `${a.short} had my full attention.`;
 }
-/* Year by year: school and work on one axis, spaced by real dates, so gaps and overlaps show. */
-(function yearAxis() {
-  const box = $('#yearAxis'); if (!box) return;
-  const items = [...ROLES.map((r, i) => ({ r, k: 'r' + i, lane: 'work' })), ...EDU.map((r, i) => ({ r, k: 'e' + i, lane: 'edu' }))];
-  const y0 = 2016, y1 = new Date().getFullYear() > 2028 ? new Date().getFullYear() + 1 : 2029;
-  const T0 = y0 * 12, span = (y1 - y0) * 12;
-  const pct = (m) => ((m - T0) / span * 100).toFixed(3) + '%';
-  const rowsFor = (lane) => {
-    const rows = [];
-    items.filter((it) => it.lane === lane).sort((a, b) => ym(a.r.s) - ym(b.r.s)).forEach((it) => {
-      const a = ym(it.r.s), b = ym(it.r.e, true) + 1;
-      let row = rows.findIndex((end) => end <= a);
-      if (row < 0) { row = rows.length; rows.push(0); }
-      rows[row] = b; it.row = row; it.a = a; it.b = b;
-    });
-    return rows.length;
-  };
-  const nW = rowsFor('work'), nE = rowsFor('edu');
-  const bar = (it) => `<button class="ya-bar ya-${it.lane}${it.r.e === 'now' ? ' ya-now' : ''}" type="button" data-k="${it.k}" style="left:${pct(it.a)};width:calc(${pct(it.b)} - ${pct(it.a)});top:${it.row * 34}px" title="${esc(it.r.short)}: ${esc(it.r.when)}"><span>${esc(it.r.short)}</span></button>`;
-  const lane = (key, label, n) => `<div class="ya-lane"><div class="ya-label">${label}</div><div class="ya-track" style="height:${n * 34}px">${items.filter((it) => it.lane === key).map(bar).join('')}</div></div>`;
-  const years = []; for (let y = y0; y <= y1; y++) years.push(`<span style="left:${pct(y * 12)}">${y}</span>`);
-  const nowM = ym('now');
-  box.innerHTML = `<div class="ya-inner"><div class="ya-years">${years.join('')}<div class="ya-today" style="left:${pct(nowM)}"><span>Today</span></div></div>${lane('work', 'Work', nW)}${lane('edu', 'School', nE)}</div>`;
-  box.addEventListener('click', (e) => {
-    const b = e.target.closest('.ya-bar'); if (!b) return;
-    const li = document.querySelector(`#journey [data-k="${b.dataset.k}"]`); if (!li) return;
-    tlSelect(li);
-    box.querySelectorAll('.ya-bar').forEach((x) => x.classList.toggle('on', x === b && tlSel === b.dataset.k));
-    if (li.scrollIntoView) li.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-  });
-})();
-[timeline, eduline].forEach((list) => {
-  list.addEventListener('click', (e) => { const li = e.target.closest('.role'); if (li) tlSelect(li); });
-  list.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const li = e.target.closest('.role'); if (li) { e.preventDefault(); tlSelect(li); } });
-});
+journey.addEventListener('click', (e) => { const li = e.target.closest('.role'); if (li) tlSelect(li); });
+journey.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const li = e.target.closest('.role'); if (li) { e.preventDefault(); tlSelect(li); } });
 
 const toolChips = $('#toolChips');
 toolChips.innerHTML = TOOLS.map((t) => `<button class="chip" type="button" aria-pressed="false" data-tool="${esc(t)}">${esc(t)}</button>`).join('');
@@ -268,15 +255,15 @@ toolChips.addEventListener('click', (e) => {
   const tool = on ? b.dataset.tool : null;
   if (on) b.setAttribute('aria-pressed', 'true');
   journey.classList.toggle('filtering', !!tool);
-  timeline.querySelectorAll('.role').forEach((li) => {
+  journey.querySelectorAll('.role:not(.edu-item)').forEach((li) => {
     const r = tlItem(li.dataset.k);
     const has = tool && r.tools.includes(tool);
     li.classList.toggle('lit', !!has);
     li.classList.toggle('dim', !!tool && !has);
     li.querySelectorAll('.tag').forEach((t) => t.classList.toggle('hit', t.dataset.tool === tool));
   });
-  eduline.querySelectorAll('.role').forEach((li) => li.classList.toggle('dim', !!tool));
-  tlNote.textContent = tool ? `${timeline.querySelectorAll('.role.lit').length} roles used ${tool}.` : '';
+  journey.querySelectorAll('.edu-item').forEach((li) => li.classList.toggle('dim', !!tool));
+  tlNote.textContent = tool ? `${journey.querySelectorAll('.role.lit').length} roles used ${tool}.` : '';
 });
 
 $('#toolbox').innerHTML = TOOLBOX.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('');
