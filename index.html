@@ -1,752 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-mode="day">
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Shivam Zala Portfolio</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
-
-  <!-- Favicons -->
-  <link href="assets/img/logo1.png" rel="icon">
-  <link href="assets/img/logo1.png" rel="apple-touch-icon">
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivam Zala | Data and AI analyst by day, sports stats by night</title>
+<meta name="claude:search" content="A personal portfolio site with a day and night slider. Day mode shows a work and education timeline with company and school logos, a toolbox and a read the chart data game; night mode shows side projects, sports and content work with a basketball shootout game. It has a sky scene that turns from sun to moon and a visitor counter.">
+<meta name="description" content="Data and AI analyst in Richmond, VA, open to relocating anywhere in the US. Flip to day for work experience, night for projects, sports stats and side work.">
+<link rel="canonical" href="https://shivamzal.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shivam Zala">
+<meta property="og:url" content="https://shivamzal.github.io/">
+<meta property="og:title" content="Shivam Zala | Data and AI analyst by day, sports stats by night">
+<meta property="og:description" content="Data and AI analyst in Richmond, VA, open to relocating anywhere in the US. Flip to day for work experience, night for projects, sports stats and side work.">
+<meta property="og:image" content="https://shivamzal.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shivam Zala portfolio card: a headshot on the day side and a photo at an NFL game on the night side">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shivam Zala | Data and AI analyst by day, sports stats by night">
+<meta name="twitter:description" content="Data and AI analyst in Richmond, VA, open to relocating anywhere in the US. Flip to day for work experience, night for projects, sports stats and side work.">
+<meta name="twitter:image" content="https://shivamzal.github.io/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Shivam Zala portfolio card: a headshot on the day side and a photo at an NFL game on the night side">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- ======= Mobile nav toggle button ======= -->
-  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+<header class="top">
+  <a class="mark" href="#top" aria-label="Shivam Zala, back to top">SZ</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#work" data-only="day">Work</a>
+    <a href="#tools" data-only="day">Tools</a>
+    <a href="#game-day" data-only="day">Play</a>
+    <a href="#projects" data-only="night">Projects</a>
+    <a href="#after-hours" data-only="night">After hours</a>
+    <a href="#game-night" data-only="night">Play</a>
+    <a href="#contact">Say hi</a>
+  </nav>
+  <button class="switch" id="modeSwitch" role="switch" aria-checked="false" aria-label="Night mode">
+    <span class="switch-label switch-day" aria-hidden="true">Day</span>
+    <span class="knob" aria-hidden="true">
+      <svg viewBox="0 0 24 24" class="sun"><circle cx="12" cy="12" r="5"/><g stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg>
+      <svg viewBox="0 0 24 24" class="moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </span>
+    <span class="switch-label switch-night" aria-hidden="true">Night</span>
+  </button>
+</header>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="d-flex flex-column">
+<main id="main">
+<section class="hero" id="top">
+  <svg class="sky" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f86e0"/><stop offset="1" stop-color="#bfe2ff"/></linearGradient>
+      <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1f"/><stop offset="1" stop-color="#1d2a5c"/></linearGradient>
+      <radialGradient id="gSun"><stop offset="0" stop-color="#fff6d6"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gMoon"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6ecff"/><stop offset="1" stop-color="#e6ecff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect class="sky-day" width="1200" height="520" fill="url(#gDay)"/>
+    <rect class="sky-night" width="1200" height="520" fill="url(#gNight)"/>
+    <g class="stars" id="stars"></g>
+    <g class="sun-body"><circle cx="960" cy="120" r="110" fill="url(#gSun)"/><circle cx="960" cy="120" r="46" fill="#ffe08a"/></g>
+    <g class="moon-body"><circle cx="980" cy="110" r="90" fill="url(#gMoon)" opacity=".5"/><circle cx="980" cy="110" r="40" fill="#f4f6ff"/><circle cx="996" cy="100" r="34" fill="#1a2552" class="moon-cut"/></g>
+    <g class="clouds" fill="#fff" opacity=".85">
+      <ellipse cx="220" cy="140" rx="90" ry="26"/><ellipse cx="270" cy="124" rx="60" ry="30"/>
+      <ellipse cx="640" cy="90" rx="70" ry="20"/><ellipse cx="680" cy="78" rx="44" ry="22"/>
+    </g>
+    <g class="city">
+      <path d="M0 520V380h40v-30h30v50h26V320h44v80h20v-60h50v180z M210 520V360h60v-40h18v40h22v160z M310 520V300h70v220z M380 520V390h40v-50h50v180z M470 520V330h28v-30h40v30h22v190z M560 520V400h70v-70h40v190z M670 520V350h56v170z M726 520V380h44v-90h34v230z M804 520V410h70v110z M874 520V340h50v-40h30v220z M954 520V390h60v130z M1014 520V310h46v210z M1060 520V370h70v150z M1130 520V400h70v120z"/>
+    </g>
+    <g class="windows" id="windows"></g>
+    <path class="ground" d="M0 500h1200v20H0z"/>
+  </svg>
 
-      <div class="profile">
-        <img src="assets/img/ll.jpg" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="index.html">Shivam Zala</a></h1>
-        <div class="social-links mt-3 text-center">
-          <a href="https://www.linkedin.com/in/shivam-zala-/#/" class="twitter" target="_blank"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://www.instagram.com/datakage23/" class="facebook" target="_blank"><i class="bx bxl-instagram"></i></a>
-          <a href="https://github.com/ShivamZal" class="instagram" target="_blank"><i class="bx bxl-github"></i></a>
-          <a href="mailto:ssz16@georgetown.edu" class="google-plus" target="_blank"><i class="bx bxl-gmail"></i></a>
-
-        </div>
-      </div>
-
-      <nav id="navbar" class="nav-menu navbar">
-        <ul>
-          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
-          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Projects</span></a></li>
-          <li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Soft Skills</span></a></li>
-          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
-        </ul>
-      </nav><!-- .nav-menu -->
+  <div class="hero-inner">
+    <figure class="portrait">
+      <img class="ph ph-day" src="assets/day.jpg" alt="Shivam Zala in a blue blazer, smiling" width="560" height="560">
+      <img class="ph ph-night" src="assets/night.jpg" alt="Shivam Zala in a Commanders jersey on the sideline at an NFL game" width="560" height="560" loading="lazy">
+    </figure>
+    <div class="hero-copy">
+      <p class="hello">Hi, I'm Shivam Zala</p>
+      <h1>
+        <span class="line line-day">Data and AI analyst by day.</span>
+        <span class="line line-night">Basketball stats wizard by night.</span>
+      </h1>
+      <p class="sub" data-only="day">Senior Data Analyst in Richmond, VA. I spend my days in SQL, Python, cloud data and AI, making financial data something people can actually trust. I'm looking for a team where I can stay, grow and keep contributing for the long run.</p>
+      <p class="reloc" data-only="day">Open to relocating anywhere in the US for the right opportunity.</p>
+      <p class="sub" data-only="night">After hours it's side projects, sports models, a trivia channel and freelance builds. Same brain, more fun.</p>
+      <p class="hint"><span data-only="day">Flip the switch up top to meet the night version.</span><span data-only="night">Flip back to day for the work history.</span></p>
     </div>
-  </header><!-- End Header -->
+  </div>
+</section>
 
-  <!-- ======= Hero Section ======= -->
-  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-    <div class="hero-container" data-aos="fade-in">
-      <h1>Shivam Zala</h1>
-      <p>I'm <span class="typed" data-typed-items="Data Scientist, ML Engineer, Data Engineer, Data Analyst, Professor, HIM"></span></p>
+<!-- ================= DAY ================= -->
+<div class="mode-day" data-only="day">
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Experience and education</h2>
+    <p class="lede">Tap any card to see what overlapped with it, or tap a tool to light up every job that used it.</p>
+    <div class="chips" id="toolChips" role="group" aria-label="Filter roles by tool"></div>
+    <p class="tl-note" id="tlNote" aria-live="polite"></p>
+    <div class="journey" id="journey">
+      <div class="col">
+        <h3 class="col-h">Experience</h3>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+      <div class="col">
+        <h3 class="col-h">Education</h3>
+        <ol class="timeline" id="eduline"></ol>
+      </div>
     </div>
-  </section><!-- End Hero -->
+  </div>
+</section>
 
-  <main id="main">
+<section class="band band-alt" id="tools">
+  <div class="wrap">
+    <h2>What's in the toolbox</h2>
+    <ul class="toolbox" id="toolbox"></ul>
+  </div>
+</section>
 
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>About Me!</h2>
-          <p>Welcome to my portfolio! I'm Shivam Zala, a passionate Data Science enthusiast with a Master's degree in Data Science and Analytics from Georgetown University and over 5 years of industry experience. With a strong foundation in machine learning and artificial intelligence, I've honed my skills in Python, R, Java, and JavaScript, as well as big data technologies like AWS, Azure, Spark, and Hadoop. Turning data into insights is not just a profession for me; it's a calling—one algorithm at a time.</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4" data-aos="fade-right">
-            <img src="assets/img/me.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Personal Information</h3>
-            <p class="fst-italic">
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>ssz16@georgetown.edu</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Willing to relocate:</strong> <span>Yes</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Master's</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-            <p> </p>
-            <p></p>
-            <p></p>
-            <p></p>
-                        <p>
-              Beyond the realm of data analysis, you'll often find me indulging in my two passions: coffee and sports. Whether discussing the latest sports games over a cup of coffee ☕️ or hitting the court for a game of basketball 🏀, these interests fuel my creativity, teamwork and drive for excellence. My background as a former university athlete in basketball and handball instilled in me the values of teamwork and leadership, which I bring into my data science projects. With proficiency in data visualization tools like Tableau, Excel, and Power BI, I'm committed to transforming raw data into actionable insights that drive innovation and impact. Explore my portfolio to witness the intersection of data expertise, passion, and meaningful analysis.
-            </p>
-          </div>
-        </div>
-
+<section class="band" id="game-day">
+  <div class="wrap">
+    <h2>Game: read the chart</h2>
+    <p class="lede">Six quick charts, the kind I look at all day. Spot the odd day, guess how tightly two things move together, and call next month's number. Each round is worth 20.</p>
+    <div class="game viz-game">
+      <div class="game-bar">
+        <span>Round <b id="vzRound">1</b> of 6</span>
+        <span>Score <b id="vzScore">0</b></span>
       </div>
-    </section><!-- End About Section -->
-
-    <!-- ======= Facts Section ======= -->
-    <section id="facts" class="facts">
-      <div class="container">
-
-        <div class="section-title">
-          <p></p>
-          <p></p>
-          <p></p>
-          <h2>Facts</h2>
-        </div>
-
-        <div class="row no-gutters">
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
-            <div class="count-box">
-              <i class="bi bi-journal-check"></i>
-              <span data-purecounter-start="0" data-purecounter-end="54" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Courses Completed</strong> college and university level</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
-            <div class="count-box">
-              <i class="bi bi-translate"></i>
-              <span data-purecounter-start="0" data-purecounter-end="13" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>languages learned</strong> includes native and computer languages</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="200">
-            <div class="count-box">
-              <i class="bi bi-journal-code"></i>
-              <span data-purecounter-start="0" data-purecounter-end="16238" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong> lines of code written</strong> and data insights unlocked</p>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="300">
-            <div class="count-box">
-              <i class="bi bi-cup-hot-fill"></i>
-              <span data-purecounter-start="0" data-purecounter-end="1123" data-purecounter-duration="1" class="purecounter"></span>
-              <p><strong>Cups of Caffeinated Creativity</strong> ordered or made </p>
-              <p><em>Last updated: 03/02/2026</em></p>
-            </div>
-          </div>
-
-        </div>
-
+      <p class="vz-q" id="vzQ"></p>
+      <svg class="vz-chart" id="vzChart" viewBox="0 0 600 320" role="img" aria-label="Chart for this round"></svg>
+      <div class="vz-controls" id="vzControls" hidden>
+        <input type="range" id="vzSlider">
+        <output class="vz-val" id="vzVal" for="vzSlider">0</output>
       </div>
-    </section><!-- End Facts Section -->
-
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Skills</h2>
-          <p>My proficiency extends beyond the skills listed here, and the percentages are relative in scale. I have a solid grasp of coding logic and fundamentals, which facilitates my ability to quickly pick up new languages by familiarizing myself with their syntax. I value continuous learning and collaboration with others in expanding my expertise
-          </p>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6" data-aos="fade-up">
-
-            <div class="progress">
-              <span class="skill">Python <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Tableau <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Amazon Web Services <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">ArcGIS <i class="val">85%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">React/JavaScript <i class="val">65%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Prompt Engineering <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-
-            <div class="progress">
-              <span class="skill">R/Rstudio <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">SQL/NoSQL <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Microsoft Azure <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">HTML/CSS <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Power BI <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">C/C++ <i class="val">65%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
+      <p class="game-msg" id="vzMsg" aria-live="polite"></p>
+      <div class="game-actions">
+        <button class="btn primary" id="vzLock">Lock it in</button>
+        <button class="btn" id="vzNext" hidden>Next chart</button>
+        <button class="btn" id="vzRestart">Start over</button>
       </div>
-    </section><!-- End Skills Section -->
+      <p class="best">Your best: <b id="vzBest">none yet</b></p>
+    </div>
+  </div>
+</section>
+</div>
 
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume">
-      <div class="container">
+<!-- ================= NIGHT ================= -->
+<div class="mode-night" data-only="night">
 
-        <div class="section-title">
-          <h2>Resume</h2>
-          <p>
-            In this section, I present my educational background and my three most recent experiences in the data science industry. Additionally, I've served as an Assistant Professor at Laxmi Institute of Technology, where I taught subjects such as Computer Organization, Data Mining, and AI within the computer science department. I've also contributed as a part-time sports statistician at Genius Sports, gathering real-time data and providing analysis. Furthermore, I've held a part-time role as a Data Science Instructor at Aspire Tech bootcamps, where I introduced individuals aspiring to enter the data science industry to the basics of Python, R, and Excel.</p>
-        </div>
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Things I build after hours</h2>
+    <div class="chips" id="projFilters" role="group" aria-label="Filter projects"></div>
+    <div class="cards" id="projects-grid"></div>
+  </div>
+</section>
 
-        <div class="row">
-          <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4><a href="https://drevol.com/" target="_blank">Master of Science, Data Science and Analytics</a></h4>
-              <h5>2021 - 2023</h5>
-              <p><em>Georgetown University, Washington DC</em></p>
-              <p><b>Coursework: </b>Probability Modeling and Statistical Techniques, Advanced Data Visualization, Machine Learning App Deployment, GIS, Time series 
-                <p>
+<section class="band band-alt" id="after-hours">
+  <div class="wrap">
+    <h2>Off the clock</h2>
+    <div class="cards small" id="extras"></div>
+  </div>
+</section>
 
-                <b>Co-Curriculars:</b> Student Data Analyst at Georgetown Baseball Analytics Team, with experience in Georgetown Event Management (GEMS) and Georgetown Transportation Systems (GUTS). Played in Georgetown's Intramural Basketball and Soccer leagues. Volunteered for Lander Analytics and Rgov Conferences.
-                </p><p><b>
-                GPA:</b> 3.7/4
-                <p></p>
-                <b>Skills: </b>Python (NLTK, sklearn, tensorflow, hugging face, sklearn, keras, pytorch, geopandas, numpy, pandas,etc)
-                Rstudio (keras, timeseries, tidyverse, shiny, caret, rmarkdown, raster, leaflet, lubridate, etc)
-                AWS (ec2, sagemaker, s3, redshift, EMR, etc)
-                MS Azure (databricks, pyspark, data factory, etc)
-                SQL
-                Tableau
-                Heroku
-                Docker
-                Github/Gitlab</p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://www.gtu.ac.in/" target="_blank">Bachelor of Engineering, Information Technology</a></h4>
-              <h5>2016 - 2020</h5>
-              <p><em> Gujarat Technological University</em></p>
-              <p><b>Coursework: </b> Data Structures, Object-Oriented Programming in C++, Advanced Java, Data Management in SQL, Business Management and Software Lifecycle, Hadoop Ecosystem, Computer Networks, Data Mining, and Artificial Intelligence.
-              </ba>
-                <p>
-
-                <b>Co-Curriculars: </b> Represented the University Basketball Team at All Intdia University competition (AIU), winner of local coding competitions and team building events, member of GCET Dance Mob Group, volunteered for IEEE Events.
-                </p><p><b>
-                GPA: </b> 3.65/4
-                <p></p>
-                <b>Skills: </b>C/C++
-                Java
-                Software Mgmt
-                Software Deployment
-                SQL
-                Python
-                Advanced Mathematics</p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://laurentian.ca/" target="_blank">International Scholar Exchange Program, GTU</a></h4>
-              <h5>2019</h5>
-             <p><em>Laurentian University, Ontario, Canada</em></p>
-              <p><b>Coursework: </b>Mobile Computing and Wireless Communication and Web Data Management
-                <p>
-
-                <b>Description</b> Participated in the (IEP) at Laurentian University, Ontario for one semester, studying and immersing myself in diverse cultures and education systems. I also contributed to a project focusing on designing an interactive system to collect and store user web data.
-                </p><p><b>
-                Grade:</b> A
-                <p></p>
-                <b>Skills: </b>HTML/CSS
-                Javascript
-                XML and JSON data
-                IOT</p>
-            </div>
-            <div class="resume-item">
-              <h4><a href="https://laxmi.edu.in/" target="_blank">Assistant Professor, Laxmi Vidhyapeeth</a></h4>
-              <h5>Nov 2020 - Jul 2021</h5>
-             <p><em>Computer Science Department, Sarigam, India</em></p>
-              <p><b>Subjects Taught: </b>Big Data Analytics, Artificial Intelligence and Computer Organization
-                <p>
-
-                </p>
-              <ul>
-                <li> Implementing personalized 
-learning plans for students including interactive quizzes, lab program files, and vivas, resulting in a notable improvement in their 
-overall grades.</li>
-                <li>Implemented a functional feedback system using phpMyAdmin and JavaScript to enhance communication and collaboration 
-between faculty and students. This streamlined faculty feedback process, leading to more effective interactions and better 
-academic outcomes. </li>
-              </ul>
-            </div>
-          </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Sr. Data Analyst,<a href= "https://www.bankofamerica.com/" target="_blank"> Bank of America</a></h4>
-              <h5>Dec 2024 - Present</h5>
-              <p><em>Core Technology Infrastructure Team -- <b>Richmond, VA</b></em></p>
-              <ul>
-                <li>Build Python-based automation and data quality checks to monitor data accuracy, completeness, and consistency, improving trust in 
-recurring reports and self-service analytics.</li>
-                <li>Contributed to CMDB migration from BMC Remedy to ServiceNow, coordinating data mapping, validation, and cutover to achieve 
-100% data accuracy with zero data loss. Proficient in Power BI for advanced data visualization and Excel for in-depth data analysis and reporting.</li>
-                <li>Partnered with analytics, engineering, and operations teams to translate business questions into metrics, governance controls, and 
-scalable analytical solutions. </li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Data Analyst/Financial Engineer (Remote)<a href="https://oakleaf.com/who-we-are/" target="_blank"> The Oakleaf Group</a></h4>
-              <h5>May 2024 - Oct 2024</h5>
-              <p><em>Modeling and Analytics Team -- <b>Bethesda, MD</b></em></p>
-              <ul>
-                <li>Improved SQL data warehouse performance by optimizing queries, indexing strategies, and integrating Amazon S3 for data
- storage, leading to a 30% reduction in query response time.</li>
-                <li>Conducted comprehensive data analysis and quality checks for RMBS litigation cases, ensuring accuracy and consistency in results.</li>
-                <li>Enhanced and maintained a proprietary PDF scraping tool using Python and SQL called “PDF scraper”, improving data extraction
- efficiency and converting unstructured data into an analytics-ready format. </li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Data Scientist Intern,<a href="https://drevol.com/" target="_blank"> Drevol</a></h4>
-              <h5>May 2023 - Feb 2024</h5>
-              <p><em>Data Science and Analytics Team -- <b>Redmond, WA</b></em></p>
-              <ul>
-                <li>Utilized AWS Sagemaker-Python and SQL to extract large-scale datasets (approximately millions of rows) from AWS Redshift by composing intricate queries. Employed k-means clustering techniques to identify potential customers based on their characteristics and behaviors.</li>
-                <li>Designed and deployed data modeling pipelines on AWS using Airflow, resulting in a 40% reduction in data processing time and leveraged Airflow's scheduling capabilities to automate pipeline execution.                </li>
-                <li>Implemented a custom data visualization dashboard using Tableau, enabling stakeholders to intuitively interpret and interact with key
-                  performance metrics, leading to enhanced decision-making.</li>
-              </ul>
-            </div>
-            <div class="resume-item">
-              <h4>Data Scientist/Data Analyst,<a href= "https://www.revokarmahub.com/" target="_blank"> Revokarmahub Software and Services</a> </h4>
-              <h5>Aug 2018 - July 2021</h5>
-              <p><em>Sales and Marketing  Team -- <b>Gujarat, India</b></em></p>
-              <ul>
-                <li>Designed and built data pipelines for production-level infrastructure monitoring, utilizing Python and AWS services like Sagemaker, EC2 and Lambda, resulting in a 35% improvement in real-time data ingestion and scalability</li>
-                <li>Used AWS services like EC2, S3, and SageMaker along with Python to set up an MXNet Object Detection algorithm. This reduced nearly 30 hours of manual work each month by automating the data labeling processes.</li>
-                <li>Utilized data analysis tools such as Python, PowerBI and R, achieving a 30% reduction in processing time through optimization strategies.</li>
-              </ul>
-            </div>
-            
-          </div>
-        </div>
-
+<section class="band" id="game-night">
+  <div class="wrap">
+    <h2>Game: beat the buzzer</h2>
+    <p class="lede">45 seconds on the clock. Drag back from the ball and let go to shoot. Threes from behind the arc, a bonus point and 2 extra seconds for a swish, double points once you're on fire, and the hoop starts moving after 6 makes.</p>
+    <div class="game bb-game">
+      <div class="game-bar">
+        <span>Clock <b id="bbTime">45</b>s</span>
+        <span>Score <b id="bbScore">0</b></span>
+        <span>Streak <b id="bbStreak">0</b></span>
       </div>
-    </section><!-- End Resume Section -->
-
-    <!-- ======= Portfolio Section ======= -->
-    <section id="portfolio" class="portfolio section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Projects</h2>
-          <p>Check out my catalog where you can find all my projects, photos, and certifications. I'm always adding new stuff every week, so there's always something fresh to explore! Feel free to take a look around and see what I've been up to.
-          </p>
-        </div>
-
-        <div class="row" data-aos="fade-up">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-              <li data-filter=".filter-app">Projects</li>
-              <li data-filter=".filter-card">Certifcates</li>
-              <li data-filter=".filter-web">Photos</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-1.PNG" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-1.PNG" data-gallery="portfolioGallery" class="portfolio-lightbox" title=""><i class="bx bx-plus"></i></a>
-                <a href="https://github.com/ShivamZal/Rshiny-Climate-Change-App/tree/main" title="More Details" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-2.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Snow Hike"><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/nlp.png" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/nlp.png" data-gallery="portfolioGallery" class="portfolio-lightbox" title="NLP"><i class="bx bx-plus"></i></a>
-                <a href="https://github.com/ShivamZal/NLP-on-Amazon-Review-data/tree/main" title="More Details" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/BI.PNG" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/BI.PNG" data-gallery="portfolioGallery" class="portfolio-lightbox" title="POWER BI CERTIFICATE"><i class="bx bx-plus"></i></a>
-
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-5.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-5.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Bagels and Baseball"><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-app">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/viz5.PNG" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/viz5.PNG" data-gallery="portfolioGallery" class="portfolio-lightbox" title="ML on NBA data"><i class="bx bx-plus"></i></a>
-                <a href="https://github.com/ShivamZal/NBA_ML-" title="More Details" target="_blank"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/sports.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/sports.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Data Science for Sports"><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/rest.jpeg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/rest.jpeg" data-gallery="portfolioGallery" class="portfolio-lightbox" title="REST API WITH FLASK"><i class="bx bx-plus"></i></a>
-                <a href="portfolio-details.html" title="More Details"><i class="bx bx-link"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/portfolio-9.jpg" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/portfolio-9.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox" title=""><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-card">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/certi.PNG" class="img-fluid" alt="">
-              <div class="portfolio-links">
-                <a href="assets/img/portfolio/certi.PNG" data-gallery="portfolioGallery" class="portfolio-lightbox" title="Genrative AI with Microsoft"><i class="bx bx-plus"></i></a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
+      <canvas class="bb-canvas" id="bbCanvas" width="640" height="400" tabindex="0" aria-label="Basketball game. Drag back from the ball to shoot. With a keyboard, use the arrow keys to aim and the space bar to shoot."></canvas>
+      <div class="bb-box" id="bbBox" hidden></div>
+      <p class="game-msg" id="bbMsg" aria-live="polite"></p>
+      <div class="game-actions">
+        <button class="btn primary" id="bbRestart">Play again</button>
       </div>
-    </section><!-- End Portfolio Section -->
+      <p class="best">Your best: <b id="bbBest">none yet</b></p>
+    </div>
+  </div>
+</section>
+</div>
 
-    <!-- ======= Services Section ======= -->
-    <section id="services" class="services">
-      <div class="container">
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2><span data-only="day">Hiring for data roles?</span><span data-only="night">Want to build something, or play a pickup game?</span></h2>
+      <p class="lede">Email is the fastest way to reach me.<span data-only="day"> I'm looking for a long term role where I can grow with a team and keep contributing, and I'm open to relocating anywhere in the US for the right opportunity.</span></p>
+      <ul class="links">
+        <li><a href="mailto:shivamzalaworks@gmail.com">shivamzalaworks@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/shivam-zala-/">LinkedIn</a></li>
+        <li><a href="https://github.com/ShivamZal">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="visits" aria-live="polite">
+      <p class="visits-label">You are visitor number</p>
+      <p class="visits-num" id="visitNum">…</p>
+      <p class="visits-note" id="visitNote">Counting…</p>
+    </div>
+  </div>
+</section>
+</main>
 
-        <div class="section-title">
-          <h2>Soft Skills</h2>
-          <p>
-            Here are some soft skills that resonate with me. I'm naturally cheerful, sociable, and enthusiastic who enjoys connecting with others and learning from them. I prioritize simplicity and value knowledge over ego.</p>
-        </div>
+<footer class="foot">
+  <p>Shivam Zala · Richmond, VA</p>
+</footer>
 
-        <div class="row">
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up">
-            <div class="icon"><i class="bi bi-bag-heart-fill"></i></div>
-            <h4 class="title"><a href="">Empathy</a></h4>
-            <p class="description">Cultivated through understanding others' perspectives, fostering meaningful connections and collaboration. </p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon"><i class="bi bi-rocket-takeoff"></i></div>
-            <h4 class="title"><a href="">Creative</a></h4>
-            <p class="description">Nurtured by exploring innovative solutions and thinking outside the box to address challenges creatively.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon"><i class="bi bi-bar-chart"></i></div>
-            <h4 class="title"><a href="">Communication</a></h4>
-            <p class="description">Developed through clear expression and active listening, facilitating effective information exchange and collaboration.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon"><i class="bi bi-binoculars"></i></div>
-            <h4 class="title"><a href="">Attention to Detail</a></h4>
-            <p class="description">Honed by meticulously reviewing and scrutinizing tasks to ensure accuracy and quality in execution.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon"><i class="bi bi-brightness-high"></i></div>
-            <h4 class="title"><a href="">Adaptable</a></h4>
-            <p class="description">Demonstrated flexibility in adjusting to changing circumstances and embracing new challenges with resilience.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bi bi-calendar4-week"></i></div>
-            <h4 class="title"><a href="">Problem-Solving</a></h4>
-            <p class="description">Enhanced through analytical thinking and resourcefulness in identifying and resolving complex issues efficiently.</p>
-          </div>
-        </div>
-
-      </div>
-    </section><!-- End Services Section -->
-
-    <!-- ======= Testimonials Section ======= -->
-
-    <!--<section id="testimonials" class="testimonials section-bg">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Testimonials</h2>
-          <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-        </div>
-
-        <div class="testimonials-slider swiper" data-aos="fade-up" data-aos-delay="100">
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
-                <h3>Saul Goodman</h3>
-                <h4>Ceo &amp; Founder</h4>
-              </div>
-            </div> End testimonial item -->
-              
-            <!-- 
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="100">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
-                <h3>Sara Wilsson</h3>
-                <h4>Designer</h4>
-              </div>
-            </div><!-- End testimonial item -->
-            
-            <!--
-
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
-                <h3>Jena Karlis</h3>
-                <h4>Store Owner</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <!--
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
-                <h3>Matt Brandon</h3>
-                <h4>Freelancer</h4>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <!--
-            <div class="swiper-slide">
-              <div class="testimonial-item" data-aos="fade-up" data-aos-delay="400">
-                <p>
-                  <i class="bx bxs-quote-alt-left quote-icon-left"></i>
-                  Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.
-                  <i class="bx bxs-quote-alt-right quote-icon-right"></i>
-                </p>
-                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
-                <h3>John Larson</h3>
-                <h4>Entrepreneur</h4>
-              </div>
-            </div><!-- End testimonial item -->
-            <!--
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-    </section> -->
-    <!-- End Testimonials Section -->
-
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Contact me!</h2>
-          <p>
-            Feel free to reach out to me for full-time opportunities, collaboration, learning, sports (basketball, soccer, tennis, racquetball, cricket, football, or table tennis), workouts, or freelance projects.</p>
-        </div>
-
-        <div class="row" data-aos="fade-in">
-
-          <div class="col-lg-5 d-flex align-items-stretch ">
-            <div class="info">
-              <div class="address">
-                <i class="bi bi-geo-alt"></i>
-                <h4>Current Location:</h4>
-                <p>Richmond, VA (Willing to relocate!!)</p>
-              </div>
-
-              <div class="email">
-                <i class="bi bi-envelope"></i>
-                <h4>Email:</h4>
-                <p>ssz16@georgetown.edu</p>
-              </div>
-
-              <div class="phone">
-                <i class="bi bi-phone"></i>
-                <h4>Call:</h4>
-                <p>+1 (206)-488-3106</p>
-              </div>
-
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.1122307708756!2d-77.43930813689094!3d37.542181808081246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b1113cc17a814d%3A0xd753bb9b434423dc!2sMiller%20%26%20Rhoads%20Apartments!5e0!3m2!1sen!2sus!4v1728917758541!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-
-          </div>
-
-         
-
-        </div>
-
-      </div>
-    </section><!-- End Contact Section -->
-
-  </main><!-- End #main -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-
-  <!-- Template Main JS File -->
-  <script src="assets/js/main.js"></script>
-
+<script src="app.js"></script>
 </body>
-
 </html>
-
-
-
