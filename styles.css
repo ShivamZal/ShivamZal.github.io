@@ -148,6 +148,28 @@ html[data-mode=day] .line-night,html[data-mode=night] .line-day{display:none}
 .ico{width:34px;height:34px;color:var(--accent)}
 
 /* games */
+.band-game .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+.band-game .lede{margin-left:auto;margin-right:auto}
+.band-game .game{margin:0 auto;width:100%;text-align:left}
+.band-game .game-actions{justify-content:center}
+.year-axis{overflow-x:auto;margin:6px 0 4px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.ya-inner{position:relative;min-width:760px;padding:28px 0 22px 64px}
+.ya-years{position:absolute;left:64px;right:0;top:0;height:100%;pointer-events:none}
+.ya-years span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.ya-years span::after{content:"";position:absolute;left:50%;top:20px;height:calc(100vh);max-height:400px;border-left:1px dashed var(--line)}
+.ya-years{overflow:hidden}
+.ya-lane{position:relative;display:flex;align-items:flex-start;margin:6px 0}
+.ya-label{position:absolute;left:-64px;width:56px;top:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ya-track{position:relative;flex:1}
+.ya-bar{position:absolute;height:28px;min-width:6px;border:0;border-radius:8px;padding:0 8px;cursor:pointer;color:#fff;font:600 12px/28px Inter,system-ui,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .2s,box-shadow .2s}
+.ya-bar span{pointer-events:none}
+.ya-work{background:var(--accent)}
+.ya-edu{background:var(--accent2)}
+.ya-now{background-image:linear-gradient(90deg,transparent 70%,color-mix(in srgb,#fff 35%,transparent))}
+.ya-bar:hover,.ya-bar:focus-visible,.ya-bar.on{transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 25%,transparent);z-index:2}
+.ya-today{position:absolute;top:20px;bottom:0;border-left:2px solid var(--ink);opacity:.55;pointer-events:none}
+.ya-today span{position:absolute;bottom:0;left:4px;font-size:11px;font-weight:700;color:var(--ink)}
+.ya-key{font-size:13px;color:var(--muted);margin:14px 0 8px}
 .game{max-width:640px;border:1.5px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,24px);background:var(--card)}
 .game-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin-bottom:12px;font-size:15px}
 .scroll{overflow-x:auto}

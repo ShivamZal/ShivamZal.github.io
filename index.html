@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shivam Zala | Data and AI analyst by day, sports stats by night</title>
-<meta name="claude:search" content="A personal portfolio site with a day and night slider. Day mode shows a work and education timeline with company and school logos, a toolbox and a read the chart data game; night mode shows side projects, sports and content work with a basketball shootout game. It has a sky scene that turns from sun to moon and a visitor counter.">
+<meta name="claude:search" content="A personal portfolio site with a day and night slider. Day mode shows a year by year axis of work and school plus a timeline with company and school logos, a toolbox and a read the chart data game; night mode shows side projects, sports and content work with a basketball shootout game. It has a sky scene that turns from sun to moon and a visitor counter.">
 <meta name="description" content="Data and AI analyst in Richmond, VA, open to relocating anywhere in the US. Flip to day for work experience, night for projects, sports stats and side work.">
 <link rel="canonical" href="https://shivamzal.github.io/">
 <meta property="og:type" content="website">
@@ -21,7 +21,9 @@
 <meta name="twitter:description" content="Data and AI analyst in Richmond, VA, open to relocating anywhere in the US. Flip to day for work experience, night for projects, sports stats and side work.">
 <meta name="twitter:image" content="https://shivamzal.github.io/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Shivam Zala portfolio card: a headshot on the day side and a photo at an NFL game on the night side">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,6 +106,8 @@
     <h2>Experience and education</h2>
     <p class="lede">Tap any card to see what overlapped with it, or tap a tool to light up every job that used it.</p>
     <div class="chips" id="toolChips" role="group" aria-label="Filter roles by tool"></div>
+    <div class="year-axis" id="yearAxis" aria-label="Work and school by year"></div>
+    <p class="ya-key">School bars show the years only. Tap a bar to jump to its card.</p>
     <p class="tl-note" id="tlNote" aria-live="polite"></p>
     <div class="journey" id="journey">
       <div class="col">
@@ -125,7 +129,7 @@
   </div>
 </section>
 
-<section class="band" id="game-day">
+<section class="band band-game" id="game-day">
   <div class="wrap">
     <h2>Game: read the chart</h2>
     <p class="lede">Six quick charts, the kind I look at all day. Spot the odd day, guess how tightly two things move together, and call next month's number. Each round is worth 20.</p>
@@ -170,7 +174,7 @@
   </div>
 </section>
 
-<section class="band" id="game-night">
+<section class="band band-game" id="game-night">
   <div class="wrap">
     <h2>Game: beat the buzzer</h2>
     <p class="lede">45 seconds on the clock. Drag back from the ball and let go to shoot. Threes from behind the arc, a bonus point and 2 extra seconds for a swish, double points once you're on fire, and the hoop starts moving after 6 makes.</p>

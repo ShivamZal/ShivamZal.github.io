@@ -21,26 +21,26 @@ const ROLES = [
   { when: 'May 2024 to Oct 2024', s: '2024-05', e: '2024-10', short: 'The Oakleaf Group', logo: { dom: 'theoakleafgroup.com', mono: 'OG', col: '#2e6b3a' }, title: 'Data Analyst (Finance)', org: 'The Oakleaf Group · Bethesda, MD',
     text: 'Modeling and Analytics team, working with loan level RMBS data for litigation. Built an AI bot that answers questions straight from long legal PDFs.',
     tools: ['AI', 'SQL', 'Python', 'AWS'] },
-  { when: 'May 2023 to Feb 2024', s: '2023-05', e: '2024-02', short: 'Drevol LLC', logo: { dom: '', mono: 'DR', col: '#3b4b8a' }, title: 'Data Scientist Intern', org: 'Drevol LLC · Redmond, WA',
+  { when: 'May 2023 to Feb 2024', s: '2023-05', e: '2024-02', short: 'Drevol LLC', logo: { src: 'assets/logos/drevol.png', mono: 'DR', col: '#3b4b8a' }, title: 'Data Scientist Intern', org: 'Drevol LLC · Redmond, WA',
     text: 'ML ready pipelines on AWS, customer segmentation, forecasting in Python and R, and scoring models that ranked doctors by cost and quality, shown on Power BI dashboards for the client.',
     tools: ['AWS', 'SQL', 'Spark', 'Python', 'RStudio', 'Snowflake', 'Power BI'] },
-  { when: 'Dec 2020 to Aug 2021', s: '2020-12', e: '2021-08', short: 'Laxmi Institute of Technology', logo: { dom: '', mono: 'LIT', col: '#8a3b2e' }, title: 'Assistant Professor, Computer Science', org: 'Laxmi Institute of Technology · India',
+  { when: 'Dec 2020 to Aug 2021', s: '2020-12', e: '2021-08', short: 'Laxmi Institute of Technology', logo: { src: 'assets/logos/laxmi.png', mono: 'LIT', col: '#8a3b2e' }, title: 'Assistant Professor, Computer Science', org: 'Laxmi Institute of Technology · India',
     text: 'Taught Big Data Analytics, Artificial Intelligence and Computer Organization.',
     tools: [] },
-  { when: 'Aug 2019 to Jul 2021', s: '2019-08', e: '2021-07', short: 'RevokarmaHub', logo: { dom: '', mono: 'RH', col: '#6b3b8a' }, title: 'Data Analyst', org: 'RevokarmaHub Software and Services · India',
+  { when: 'Aug 2019 to Jul 2021', s: '2019-08', e: '2021-07', short: 'RevokarmaHub', logo: { src: 'assets/logos/revokarmahub.png', mono: 'RH', col: '#6b3b8a' }, title: 'Data Analyst', org: 'RevokarmaHub Software and Services · India',
     text: 'My first data job. Started with Excel reporting and automation, then moved into machine learning algorithms and image labelling on AWS.',
     tools: ['Excel', 'Python', 'Tableau', 'AWS'] }
 ];
 
 const EDU = [
-  { when: 'In progress, finishing 2028', s: '2026-09', e: '2028-12', short: 'Harrisburg University', logo: { dom: 'harrisburgu.edu', mono: 'HU', col: '#7a1f2b' },
+  { when: 'In progress, finishing 2028', s: '2026', e: '2028', short: 'Harrisburg University', logo: { dom: 'harrisburgu.edu', mono: 'HU', col: '#7a1f2b' },
     title: 'M.S. Information Systems Engineering and Management', org: 'Harrisburg University',
     text: 'AI concentration. Taking it alongside work.' },
-  { when: '2021 to 2023', s: '2021-09', e: '2023-05', short: 'Georgetown University', logo: { dom: 'georgetown.edu', mono: 'GU', col: '#041e42' },
+  { when: '2021 to 2023', s: '2021', e: '2023', short: 'Georgetown University', logo: { dom: 'georgetown.edu', mono: 'GU', col: '#041e42' },
     title: 'M.S. Data Science and Analytics', org: 'Georgetown University · Washington, DC' },
-  { when: '2019', s: '2019-01', e: '2019-07', short: 'Laurentian University', logo: { dom: 'laurentian.ca', mono: 'LU', col: '#003a70' },
+  { when: '2019', s: '2019', e: '2019', short: 'Laurentian University', logo: { dom: 'laurentian.ca', mono: 'LU', col: '#003a70' },
     title: 'Exchange semester', org: 'Laurentian University · Ontario, Canada' },
-  { when: '2016 to 2020', s: '2016-08', e: '2020-06', short: 'Gujarat Technological University', logo: { dom: 'gtu.ac.in', mono: 'GTU', col: '#1f4e8a' },
+  { when: '2016 to 2020', s: '2016', e: '2020', short: 'Gujarat Technological University', logo: { dom: 'gtu.ac.in', mono: 'GTU', col: '#1f4e8a' },
     title: 'B.E. Information Technology', org: 'Gujarat Technological University · India' }
 ];
 
@@ -170,7 +170,8 @@ window.addEventListener('hashchange', () => { const m = modeFromHash(); if (m &&
 })();
 
 /* ============ Day: experience and education timeline ============ */
-const ym = (s) => { if (s === 'now') { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); } const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
+// Month index. A bare year (school dates) counts from January when it starts a span and to December when it ends one.
+const ym = (s, end) => { if (s === 'now') { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); } const [y, m] = String(s).split('-').map(Number); return y * 12 + (m ? m - 1 : (end ? 11 : 0)); };
 const timeline = $('#timeline'), eduline = $('#eduline'), tlNote = $('#tlNote');
 const logoHtml = (r) => `<span class="logo" style="--lc:${esc(r.logo.col)}" aria-hidden="true"><span class="mono">${esc(r.logo.mono)}</span>${r.logo.src || r.logo.dom ? `<img src="${r.logo.src ? esc(r.logo.src) : `https://www.google.com/s2/favicons?domain=${esc(r.logo.dom)}&amp;sz=128`}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>`;
 const tagsHtml = (tools) => (tools.length ? `<div class="tags">${tools.map((t) => `<span class="tag" data-tool="${esc(t)}">${esc(t)}</span>`).join('')}</div>` : '');
@@ -210,17 +211,48 @@ function tlSelect(li) {
   const k = li.dataset.k;
   if (tlSel === k) { tlClear(); return; }
   tlClear(); resetChips(); tlSel = k;
-  const a = tlItem(k), a0 = ym(a.s), a1 = ym(a.e);
+  const a = tlItem(k), a0 = ym(a.s), a1 = ym(a.e, true);
   journey.classList.add('filtering');
   const hits = [];
   tlAll().forEach((o) => {
     if (o === li) { o.classList.add('sel'); o.setAttribute('aria-pressed', 'true'); return; }
-    const b = tlItem(o.dataset.k), on = ym(b.s) <= a1 && ym(b.e) >= a0;
+    const b = tlItem(o.dataset.k), on = ym(b.s) <= a1 && ym(b.e, true) >= a0;
     o.classList.toggle('lit', on); o.classList.toggle('dim', !on);
     if (on) hits.push(b.short);
   });
   tlNote.textContent = hits.length ? `While at ${a.short}, I was also at: ${hits.join(', ')}.` : `${a.short} had my full attention.`;
 }
+/* Year by year: school and work on one axis, spaced by real dates, so gaps and overlaps show. */
+(function yearAxis() {
+  const box = $('#yearAxis'); if (!box) return;
+  const items = [...ROLES.map((r, i) => ({ r, k: 'r' + i, lane: 'work' })), ...EDU.map((r, i) => ({ r, k: 'e' + i, lane: 'edu' }))];
+  const y0 = 2016, y1 = new Date().getFullYear() > 2028 ? new Date().getFullYear() + 1 : 2029;
+  const T0 = y0 * 12, span = (y1 - y0) * 12;
+  const pct = (m) => ((m - T0) / span * 100).toFixed(3) + '%';
+  const rowsFor = (lane) => {
+    const rows = [];
+    items.filter((it) => it.lane === lane).sort((a, b) => ym(a.r.s) - ym(b.r.s)).forEach((it) => {
+      const a = ym(it.r.s), b = ym(it.r.e, true) + 1;
+      let row = rows.findIndex((end) => end <= a);
+      if (row < 0) { row = rows.length; rows.push(0); }
+      rows[row] = b; it.row = row; it.a = a; it.b = b;
+    });
+    return rows.length;
+  };
+  const nW = rowsFor('work'), nE = rowsFor('edu');
+  const bar = (it) => `<button class="ya-bar ya-${it.lane}${it.r.e === 'now' ? ' ya-now' : ''}" type="button" data-k="${it.k}" style="left:${pct(it.a)};width:calc(${pct(it.b)} - ${pct(it.a)});top:${it.row * 34}px" title="${esc(it.r.short)}: ${esc(it.r.when)}"><span>${esc(it.r.short)}</span></button>`;
+  const lane = (key, label, n) => `<div class="ya-lane"><div class="ya-label">${label}</div><div class="ya-track" style="height:${n * 34}px">${items.filter((it) => it.lane === key).map(bar).join('')}</div></div>`;
+  const years = []; for (let y = y0; y <= y1; y++) years.push(`<span style="left:${pct(y * 12)}">${y}</span>`);
+  const nowM = ym('now');
+  box.innerHTML = `<div class="ya-inner"><div class="ya-years">${years.join('')}<div class="ya-today" style="left:${pct(nowM)}"><span>Today</span></div></div>${lane('work', 'Work', nW)}${lane('edu', 'School', nE)}</div>`;
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('.ya-bar'); if (!b) return;
+    const li = document.querySelector(`#journey [data-k="${b.dataset.k}"]`); if (!li) return;
+    tlSelect(li);
+    box.querySelectorAll('.ya-bar').forEach((x) => x.classList.toggle('on', x === b && tlSel === b.dataset.k));
+    if (li.scrollIntoView) li.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+  });
+})();
 [timeline, eduline].forEach((list) => {
   list.addEventListener('click', (e) => { const li = e.target.closest('.role'); if (li) tlSelect(li); });
   list.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const li = e.target.closest('.role'); if (li) { e.preventDefault(); tlSelect(li); } });
