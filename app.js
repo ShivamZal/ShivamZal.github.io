@@ -69,7 +69,7 @@ const PROJECTS = [
   { t: 'NBA forecasting app', f: ['sports'], url: 'https://nbc-forecasting.streamlit.app', link: 'Open the live app',
     d: 'NBA game forecasts in a web app that anyone can open and use, hosted for free on Streamlit.',
     tags: ['Python', 'Streamlit', 'Forecasting'] },
-  { t: 'NFL analytics dashboard', f: ['sports'], status: 'In progress',
+  { t: 'NFL analytics dashboard', f: ['sports'], status: 'In progress', url: 'https://nfl-analytics-shiza.streamlit.app', link: 'Open the live app',
     d: 'Stats, matchups and baseline game predictions that update through the season. A betting simulator is next.',
     tags: ['Python', 'SQL', 'Streamlit'] },
   { t: 'Sports Digest agent', f: ['sports', 'ai'],
